@@ -28,10 +28,11 @@
 - [ ] **1.5** Harness y Agentes de IA - Arquitectura de ejecución
 
 ### Módulo 2 - Spring AI (5 lecciones)
-- [x] **2.1** ChatClient y Prompts - Uso de ChatClient fluido y plantillas parametrizadas
-- [x] **2.2** Memoria Conversacional y Advisors - ChatMemory y interceptores
-- [x] **2.3** Function Calling en Java - Exponer métodos Java como herramientas
-- [x] **2.4** Lab Asistente Portales - Microservicio de soporte para portales
+- [ ] **2.0** Guía Rápida de Spring Boot - Explicación desde cero para desarrolladores Java
+- [ ] **2.1** ChatClient y Prompts - Uso de ChatClient fluido y plantillas parametrizadas
+- [ ] **2.2** Memoria Conversacional y Advisors - ChatMemory y interceptores
+- [ ] **2.3** Function Calling en Java - Exponer métodos Java como herramientas
+- [ ] **2.4** Lab Asistente Portales - Microservicio de soporte para portales
 
 ### Módulo 3 - Python desde cero (5 lecciones)
 - [ ] **3.1** Python para Desarrolladores Java - Sintaxis básica, listas, diccionarios y venv
@@ -48,11 +49,11 @@
 - [ ] **4.5** Lab Agente Auditor de Código - Mini-proyecto en Java (Spring AI) y Python (MCP)
 
 ### Módulo 5 - Proyecto Final (5 lecciones)
-- [x] **5.1** Arquitectura integradora - Diseño del sistema completo
-- [x] **5.2** Backend orquestador Java - Implementación paso a paso
-- [x] **5.3** Motor RAG documentación Python - Indexación y búsqueda semántica
-- [x] **5.4** Integración end-to-end y pruebas - Comunicación REST y pruebas reales
-- [x] **5.5** Preparación para portafolio y entrevistas - Documentación y presentación
+- [ ] **5.1** Arquitectura integradora - Diseño del sistema completo
+- [ ] **5.2** Backend orquestador Java - Implementación paso a paso
+- [ ] **5.3** Motor RAG documentación Python - Indexación y búsqueda semántica
+- [ ] **5.4** Integración end-to-end y pruebas - Comunicación REST y pruebas reales
+- [ ] **5.5** Preparación para portafolio y entrevistas - Documentación y presentación
 
 ---
 
@@ -167,15 +168,13 @@ python modulo03/05_lab_buscador_docs.py
 
 ## ✅ Checklist de Cierre
 
-- [x] Completar todas las lecciones del módulo actual
-- [x] Ejecutar todos los laboratorios prácticos
-- [x] Verificar que todos los ejemplos funcionan localmente
-- [x] Documentar aprendizajes y dudas
-- [x] Marcar lecciones completadas en README.md
-- [x] Preparar portafolio y presentación para entrevistas
+- [ ] Completar todas las lecciones del módulo actual
+- [ ] Ejecutar todos los laboratorios prácticos
+- [ ] Verificar que todos los ejemplos funcionan localmente
+- [ ] Documentar aprendizajes y dudas
+- [ ] Marcar lecciones completadas en README.md
+- [ ] Preparar portafolio y presentación para entrevistas
 
 ---
-
-*Última actualización: $(date)*
+*Última actualización: 2025-06-20*
 *Versión: 1.0.0*
-*Contacto: [Tu email]*

@@ -1,1 +1,163 @@
-# ai-enterprise-roadmap
+# AI Enterprise Roadmap
+
+**Transición rápida hacia Ingeniería de IA aplicada a entornos corporativos**
+
+---
+
+## 🎯 Perfil y Objetivo
+
+- **Perfil base:** Desarrollador Junior (DAM) con experiencia en Java y Liferay 7.4 (portales empresariales)
+- **Objetivo:** Transición rápida hacia Ingeniería de IA aplicada a entornos corporativos y desarrollo de sistemas agénticos
+- **Metodología:** Micro-lecciones prácticas de máximo 30 minutos cada una, totalmente documentadas y ejecutables en local
+
+## 🛠️ Stack Técnico Obligatorio
+
+- **Core Empresarial:** Java 21 + Spring Boot 3.4+ + Spring AI (compatible con endpoint OpenAI local `http://localhost:3001/v1`)
+- **Ecosistema IA / Agentes:** Python 3.12+ + FastAPI + Pydantic + SDK oficial de OpenAI / MCP
+- **Motor LLM Local:** FreeLLMAPI en `http://localhost:3001/v1` usando el alias de modelo `auto`
+
+---
+
+## 📚 Temario Detallado (20 micro-lecciones)
+
+### Módulo 1 - Fundamentos LLM (4 lecciones)
+- [ ] **1.1** Introducción a LLMs - Conceptos básicos y arquitectura
+- [ ] **1.2** Tokens y contexto - Comprensión de límites y optimización
+- [ ] **1.3** Structured Outputs - Formatos estructurados y validación
+- [ ] **1.4** Lab Logs - Práctica con logs y análisis de respuestas
+
+### Módulo 2 - Spring AI (4 lecciones)
+- [ ] **2.1** Spring AI + Java 21 - Configuración básica y dependencias
+- [ ] **2.2** ChatClient - Implementación de clientes de chat
+- [ ] **2.3** Streaming y Tool Calling - Respuestas en tiempo real y herramientas
+- [ ] **2.4** Integración con Liferay - Adaptación a portales empresariales
+
+### Módulo 3 - RAG Python (5 lecciones)
+- [ ] **3.1** Embeddings con OpenAI - Creación de vectores semánticos
+- [ ] **3.2** Vector Database (FAISS) - Almacenamiento y búsqueda eficiente
+- [ ] **3.3** RAG Pipeline - Construcción de sistemas de recuperación
+- [ ] **3.4** FastAPI + Pydantic - APIs REST con validación de datos
+- [ ] **3.5** Lab Logs - Práctica con RAG documental
+
+### Módulo 4 - Agentes MCP (5 lecciones)
+- [ ] **4.1** Tool Calling avanzado - Patrones complejos de herramientas
+- [ ] **4.2** Agentes autónomos - Diseño de agentes con objetivos
+- [ ] **4.3** MCP (Model Context Protocol) - Estándar de comunicación
+- [ ] **4.4** Multi-Agent Systems - Sistemas multi-agente coordinados
+- [ ] **4.5** Lab Logs - Práctica con sistemas agénticos
+
+### Módulo 5 - Proyecto Final (2 lecciones)
+- [ ] **5.1** Arquitectura integradora - Diseño del sistema completo
+- [ ] **5.2** Deploy y pruebas - Implementación y validación final
+
+---
+
+## 🚀 Instrucciones de Arranque
+
+### Requisitos Previos
+
+1. **Java 21** - JDK 21 o superior
+2. **Python 3.12+** - Python 3.12 o superior
+3. **FreeLLMAPI** - Motor LLM local en `http://localhost:3001/v1`
+4. **Maven 3.8+** - Gestor de dependencias para Java
+5. **pip** - Gestor de paquetes para Python
+
+### Configuración Inicial
+
+1. **Clonar el repositorio:**
+   ```bash
+   git clone <repositorio-url>
+   cd ai-enterprise-roadmap
+   ```
+
+2. **Configurar variables de entorno:**
+   ```bash
+   cp .env.example .env
+   # Editar . según tu configuración
+   ```
+
+3. **Iniciar FreeLLMAPI:**
+   ```bash
+   # Consultar documentación de FreeLLMAPI para instalación
+   # Asegurar que está disponible en http://localhost:3001/v1
+   ```
+
+### Estructura del Repositorio
+
+```
+ai-enterprise-roadmap/
+├── README.md                    # Índice general y progreso
+├── .env.example                 # Plantilla de variables de entorno
+├── .gitignore                   # Archivos a ignorar en git
+├── docs/                       # Documentación de lecciones
+│   ├── modulo-01-fundamentos/  # Lecciones 1.1-1.4
+│   ├── modulo-02-spring-ai/    # Lecciones 2.1-2.4
+│   ├── modulo-03-rag-python/   # Lecciones 3.1-3.5
+│   ├── modulo-04-agentes-mcp/  # Lecciones 4.1-4.5
+│   └── modulo-05-proyecto-final/# Lecciones 5.1-5.2
+├── labs/                       # Laboratorios prácticos
+│   ├── java-spring-ai/         # Proyecto Maven Java
+│   └── python-ai-lab/          # Entorno Python
+└── .lunacode/                  # Configuración Luna Code
+```
+
+### Flujo de Trabajo por Módulo
+
+1. **Leer la lección** en `docs/modulo-X-xxx/`
+2. **Ejecutar el laboratorio** correspondiente en `labs/`
+3. **Marcar como completado** el checkbox en README.md
+4. **Verificar conocimientos** con el checklist de cierre
+
+### Comandos de Ejecución
+
+#### Java (Maven)
+```bash
+# Compilar proyecto Java
+cd labs/java-spring-ai
+mvn clean compile
+
+# Ejecutar aplicación
+mvn spring-boot:run
+
+# Ejecutar pruebas
+mvn test
+```
+
+#### Python (venv)
+```bash
+# Crear entorno virtual
+cd labs/python-ai-lab
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# venv\Scripts\activate   # Windows
+
+# Instalar dependencias
+pip install -r requirements.txt
+
+# Ejecutar scripts
+python src/main.py
+```
+
+---
+
+## 📖 Recursos de Apoyo
+
+- **HolaMundo:** Tutoriales básicos de IA
+- **MoureDev:** Cursos avanzados de desarrollo con IA
+- **Documentación oficial:** Spring AI, OpenAI Python SDK, FastAPI
+
+---
+
+## ✅ Checklist de Cierre
+
+- [ ] Completar todas las lecciones del módulo actual
+- [ ] Ejecutar todos los laboratorios prácticos
+- [ ] Verificar que todos los ejemplos funcionan localmente
+- [ ] Documentar aprendizajes y dudas
+- [ ] Marcar lecciones completadas en README.md
+
+---
+
+*Última actualización: $(date)*
+*Versión: 1.0.0*
+*Contacto: [Tu email]*

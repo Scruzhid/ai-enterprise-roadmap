@@ -12,7 +12,8 @@
 
 ## Estructura del Repositorio
 - `README.md`: Índice general del curso, tabla de progreso con checkboxes `[ ]` y guía rápida.
-- `docs/modulo-01-fundamentos/`: Lecciones 1.1 a 1.4 (Fundamentos LLM, Tokens, Structured Outputs y Lab Logs).
+- `COPILOT.md`: Archivo de reglas para el agente de IA (instrucciones de estilo, prioridades, etc.).
+- `docs/modulo-01-fundamentos/`: Lecciones 1.1 a 1.5 (Fundamentos LLM, Tokens, Structured Outputs, Lab Logs y Harness/Agentes).
 - `docs/modulo-02-spring-ai/`: Lecciones 2.1 a 2.4 (Java + Spring AI aplicado a entornos empresariales).
 - `docs/modulo-03-rag-python/`: Lecciones 3.1 a 3.5 (Python + Embeddings + RAG documental).
 - `docs/modulo-04-agentes-mcp/`: Lecciones 4.1 a 4.5 (Tool Calling, Agentes autónomos y MCP).
@@ -24,3 +25,4 @@
 1. **Incrementalidad:** Genera archivos de forma incremental (un módulo o lección por turno) para mantener alta calidad y bajo consumo de tokens.
 2. **Conexión estándar:** Todo código de ejemplo debe leer `OPENAI_BASE_URL` (por defecto `http://localhost:3001/v1`), `OPENAI_API_KEY` (por defecto `local-key`) y `OPENAI_MODEL` (por defecto `auto`).
 3. **Formato de lecciones:** Cada archivo `.md` dentro de `docs/` debe incluir: Duración estimada (≤ 30 min), Objetivos, Teoría directa con ejemplos en Java/Python, Ejercicio práctico paso a paso, Recursos de apoyo opcionales (HolaMundo / MoureDev) y Checklist de cierre.
+4. **Archivos de reglas:** Siempre crear o actualizar `COPILOT.md` con instrucciones específicas para el agente (rol, estilo de código, prioridades, reglas de negocio).

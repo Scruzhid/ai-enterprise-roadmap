@@ -20,11 +20,12 @@
 
 ## 📚 Temario Detallado (20 micro-lecciones)
 
-### Módulo 1 - Fundamentos LLM (4 lecciones)
+### Módulo 1 - Fundamentos LLM (5 lecciones)
 - [ ] **1.1** Introducción a LLMs - Conceptos básicos y arquitectura
 - [ ] **1.2** Tokens y contexto - Comprensión de límites y optimización
 - [ ] **1.3** Structured Outputs - Formatos estructurados y validación
 - [ ] **1.4** Lab Logs - Práctica con logs y análisis de respuestas
+- [ ] **1.5** Harness y Agentes de IA - Arquitectura de ejecución
 
 ### Módulo 2 - Spring AI (4 lecciones)
 - [ ] **2.1** Spring AI + Java 21 - Configuración básica y dependencias
@@ -87,10 +88,11 @@
 ```
 ai-enterprise-roadmap/
 ├── README.md                    # Índice general y progreso
+├── COPILOT.md                   # Instrucciones para el agente de IA
 ├── .env.example                 # Plantilla de variables de entorno
 ├── .gitignore                   # Archivos a ignorar en git
 ├── docs/                       # Documentación de lecciones
-│   ├── modulo-01-fundamentos/  # Lecciones 1.1-1.4
+│   ├── modulo-01-fundamentos/  # Lecciones 1.1-1.5
 │   ├── modulo-02-spring-ai/    # Lecciones 2.1-2.4
 │   ├── modulo-03-rag-python/   # Lecciones 3.1-3.5
 │   ├── modulo-04-agentes-mcp/  # Lecciones 4.1-4.5
@@ -104,9 +106,10 @@ ai-enterprise-roadmap/
 ### Flujo de Trabajo por Módulo
 
 1. **Leer la lección** en `docs/modulo-X-xxx/`
-2. **Ejecutar el laboratorio** correspondiente en `labs/`
-3. **Marcar como completado** el checkbox en README.md
-4. **Verificar conocimientos** con el checklist de cierre
+2. **Crear o actualizar COPILOT.md** con instrucciones específicas para el agente (si aplica)
+3. **Ejecutar el laboratorio** correspondiente en `labs/`
+4. **Marcar como completado** el checkbox en README.md
+5. **Verificar conocimientos** con el checklist de cierre
 
 ### Comandos de Ejecución
 

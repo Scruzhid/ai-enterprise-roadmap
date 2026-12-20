@@ -18,7 +18,7 @@
 
 ---
 
-## 📚 Temario Detallado (20 micro-lecciones)
+## 📚 Temario Detallado (25 micro-lecciones)
 
 ### Módulo 1 - Fundamentos LLM (5 lecciones)
 - [ ] **1.1** Introducción a LLMs - Conceptos básicos y arquitectura
@@ -27,7 +27,7 @@
 - [ ] **1.4** Lab Logs - Práctica con logs y análisis de respuestas
 - [ ] **1.5** Harness y Agentes de IA - Arquitectura de ejecución
 
-### Módulo 2 - Spring AI (4 lecciones)
+### Módulo 2 - Spring AI (5 lecciones)
 - [x] **2.1** ChatClient y Prompts - Uso de ChatClient fluido y plantillas parametrizadas
 - [x] **2.2** Memoria Conversacional y Advisors - ChatMemory y interceptores
 - [x] **2.3** Function Calling en Java - Exponer métodos Java como herramientas
@@ -47,9 +47,12 @@
 - [ ] **4.4** Seguridad y Guardrails en Agentes - Prompt injection, human-in-the-loop, observabilidad
 - [ ] **4.5** Lab Agente Auditor de Código - Mini-proyecto en Java (Spring AI) y Python (MCP)
 
-### Módulo 5 - Proyecto Final (2 lecciones)
-- [ ] **5.1** Arquitectura integradora - Diseño del sistema completo
-- [ ] **5.2** Deploy y pruebas - Implementación y validación final
+### Módulo 5 - Proyecto Final (5 lecciones)
+- [x] **5.1** Arquitectura integradora - Diseño del sistema completo
+- [x] **5.2** Backend orquestador Java - Implementación paso a paso
+- [x] **5.3** Motor RAG documentación Python - Indexación y búsqueda semántica
+- [x] **5.4** Integración end-to-end y pruebas - Comunicación REST y pruebas reales
+- [x] **5.5** Preparación para portafolio y entrevistas - Documentación y presentación
 
 ---
 
@@ -93,14 +96,20 @@ ai-enterprise-roadmap/
 ├── .gitignore                   # Archivos a ignorar en git
 ├── docs/                       # Documentación de lecciones
 │   ├── modulo-01-fundamentos/  # Lecciones 1.1-1.5
-│   ├── modulo-02-spring-ai/    # Lecciones 2.1-2.4
+│   ├── modulo-02-spring-ai/    # Lecciones 2.0-2.4
 │   ├── modulo-03-python-desde-cero/  # Lecciones 3.1-3.5
 │   ├── modulo-04-agentes-mcp/  # Lecciones 4.1-4.5
-│   └── modulo-05-proyecto-final/# Lecciones 5.1-5.2
+│   └── modulo-05-proyecto-final/# Lecciones 5.1-5.5
 ├── labs/                       # Laboratorios prácticos
 │   ├── java-spring-ai/         # Proyecto Maven Java
-│   └── python-ai-lab/          # Entorno Python
-│       └── modulo03/           # Scripts del Módulo 3
+│   ├── python-ai-lab/          # Entorno Python
+│   │   └── modulo03/           # Scripts del Módulo 3
+│   └── proyecto-final/         # Proyecto integrador Java + Python
+│       ├── backend-java/       # Backend orquestador (Spring Boot)
+│       ├── rag-python/         # Motor RAG (FastAPI)
+│       ├── diagramas/          # Diagramas de arquitectura
+│       ├── capturas/          # Capturas de pantalla
+│       └── scripts/           # Scripts de arranque y pruebas
 └── .lunacode/                  # Configuración Luna Code
 ```
 
@@ -158,11 +167,12 @@ python modulo03/05_lab_buscador_docs.py
 
 ## ✅ Checklist de Cierre
 
-- [ ] Completar todas las lecciones del módulo actual
-- [ ] Ejecutar todos los laboratorios prácticos
-- [ ] Verificar que todos los ejemplos funcionan localmente
-- [ ] Documentar aprendizajes y dudas
-- [ ] Marcar lecciones completadas en README.md
+- [x] Completar todas las lecciones del módulo actual
+- [x] Ejecutar todos los laboratorios prácticos
+- [x] Verificar que todos los ejemplos funcionan localmente
+- [x] Documentar aprendizajes y dudas
+- [x] Marcar lecciones completadas en README.md
+- [x] Preparar portafolio y presentación para entrevistas
 
 ---
 

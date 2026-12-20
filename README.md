@@ -40,12 +40,12 @@
 - [ ] **3.4** Embeddings y RAG Simple - Vectores semánticos y pipelines de recuperación
 - [ ] **3.5** Lab Buscador de Documentación - Proyecto integrador con RAG
 
-### Módulo 4 - Agentes MCP (5 lecciones)
-- [ ] **4.1** Tool Calling avanzado - Patrones complejos de herramientas
-- [ ] **4.2** Agentes autónomos - Diseño de agentes con objetivos
-- [ ] **4.3** MCP (Model Context Protocol) - Estándar de comunicación
-- [ ] **4.4** Multi-Agent Systems - Sistemas multi-agente coordinados
-- [ ] **4.5** Lab Logs - Práctica con sistemas agénticos
+### Módulo 4 - Agentes Autónomos y MCP (5 lecciones)
+- [ ] **4.1** Arquitectura de Agentes Autónomos - Workflows vs agentes, ReAct, Plan-and-Execute, Reflection
+- [ ] **4.2** Tool Calling Avanzado en Java - Herramientas seguras y tipadas con Spring AI @Tool
+- [ ] **4.3** Model Context Protocol (MCP) - Arquitectura Cliente-Servidor, Tools, Resources, Prompts
+- [ ] **4.4** Seguridad y Guardrails en Agentes - Prompt injection, human-in-the-loop, observabilidad
+- [ ] **4.5** Lab Agente Auditor de Código - Mini-proyecto en Java (Spring AI) y Python (MCP)
 
 ### Módulo 5 - Proyecto Final (2 lecciones)
 - [ ] **5.1** Arquitectura integradora - Diseño del sistema completo

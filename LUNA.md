@@ -16,7 +16,10 @@
 - `docs/modulo-01-fundamentos/`: Lecciones 1.1 a 1.5 (Fundamentos LLM, Tokens, Structured Outputs, Lab Logs y Harness/Agentes).
 - `docs/modulo-02-spring-ai/`: Lecciones 2.1 a 2.4 (Java + Spring AI aplicado a entornos empresariales).
 - `docs/modulo-03-python-desde-cero/`: Lecciones 3.1 a 3.5 (Python desde cero para desarrolladores Java).
-- `docs/modulo-04-agentes-mcp/`: Lecciones 4.1 a 4.5 (Tool Calling, Agentes autónomos y MCP).
+- `docs/modulo-04-agentes-mcp/`: Lecciones 4.1 a 4.5 (Arquitectura de agentes autónomos, Tool Calling avanzado en Java, MCP, Seguridad y guardrails, Lab Agente Auditor de Código).
+- `labs/java-spring-ai/src/main/java/com/example/springai/service/AuditorService.java`: Servicio agéntico con @Tool para lectura controlada de archivos y análisis de código.
+- `labs/python-ai-lab/modulo04/servidor_mcp_auditor.py`: Servidor MCP con tools, resources y prompts para auditoría de código.
+- `labs/python-ai-lab/modulo04/cliente_mcp_auditor.py`: Cliente MCP para probar el servidor de auditoría.
 - `docs/modulo-05-proyecto-final/`: Proyecto integrador Java + Python (Asistente documental y auditoría para portales).
 - `labs/java-spring-ai/`: Proyecto Maven para los laboratorios de Java.
 - `labs/python-ai-lab/`: Entorno virtual y scripts modulares para los laboratorios de Python.

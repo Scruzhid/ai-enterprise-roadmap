@@ -15,7 +15,7 @@
 - `COPILOT.md`: Archivo de reglas para el agente de IA (instrucciones de estilo, prioridades, etc.).
 - `docs/modulo-01-fundamentos/`: Lecciones 1.1 a 1.5 (Fundamentos LLM, Tokens, Structured Outputs, Lab Logs y Harness/Agentes).
 - `docs/modulo-02-spring-ai/`: Lecciones 2.1 a 2.4 (Java + Spring AI aplicado a entornos empresariales).
-- `docs/modulo-03-rag-python/`: Lecciones 3.1 a 3.5 (Python + Embeddings + RAG documental).
+- `docs/modulo-03-python-desde-cero/`: Lecciones 3.1 a 3.5 (Python desde cero para desarrolladores Java).
 - `docs/modulo-04-agentes-mcp/`: Lecciones 4.1 a 4.5 (Tool Calling, Agentes autónomos y MCP).
 - `docs/modulo-05-proyecto-final/`: Proyecto integrador Java + Python (Asistente documental y auditoría para portales).
 - `labs/java-spring-ai/`: Proyecto Maven para los laboratorios de Java.
@@ -26,3 +26,4 @@
 2. **Conexión estándar:** Todo código de ejemplo debe leer `OPENAI_BASE_URL` (por defecto `http://localhost:3001/v1`), `OPENAI_API_KEY` (por defecto `local-key`) y `OPENAI_MODEL` (por defecto `auto`).
 3. **Formato de lecciones:** Cada archivo `.md` dentro de `docs/` debe incluir: Duración estimada (≤ 30 min), Objetivos, Teoría directa con ejemplos en Java/Python, Ejercicio práctico paso a paso, Recursos de apoyo opcionales (HolaMundo / MoureDev) y Checklist de cierre.
 4. **Archivos de reglas:** Siempre crear o actualizar `COPILOT.md` con instrucciones específicas para el agente (rol, estilo de código, prioridades, reglas de negocio).
+5. **Python para Java:** En módulos de Python, siempre incluir analogías con Java (ArrayList vs list, HashMap vs dict, @dataclass vs Record, etc.).

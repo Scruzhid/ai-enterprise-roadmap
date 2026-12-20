@@ -30,7 +30,7 @@ pip install -r requirements.txt
 ## Configuración
 
 El código lee las variables de entorno desde `.env` en la raíz del proyecto:
-- `OPENAI_BASE_URL`: URL del endpoint OpenAI compatible (por defecto: `http://localhost:3001/v1`)
+- `OPENAI_BASE_URL`: URL del endpoint OpenAI compatible (por defecto: `http://localhost:31415/v1`)
 - `OPENAI_API_KEY`: API key (por defecto: `local-key`)
 - `OPENAI_MODEL`: Nombre del modelo (por defecto: `auto`)
 

@@ -16,7 +16,7 @@ def main():
     load_dotenv(dotenv_path=env_path)
 
     # Configurar cliente OpenAI
-    base_url = os.getenv("OPENAI_BASE_URL", "http://localhost:3001/v1")
+    base_url = os.getenv("OPENAI_BASE_URL", "http://localhost:31415/v1")
     api_key = os.getenv("OPENAI_API_KEY", "local-key")
     model = os.getenv("OPENAI_MODEL", "auto")
 
@@ -37,21 +37,19 @@ def main():
                 {"role": "system", "content": "Eres un asistente útil y conciso."},
                 {"role": "user", "content": "Hola, ¿qué tal? Responde en 5 palabras o menos."}
             ],
-            stream=True,
+            stream=False,
         )
 
-        print("Respuesta (streaming):")
+        print("Respuesta:")
         print("-" * 50)
-        for chunk in stream:
-            if chunk.choices[0].delta.content:
-                print(chunk.choices[0].delta.content, end="", flush=True)
-        print("\n" + "-" * 50)
+        print(stream.choices[0].message.content)
+        print("-" * 50)
         print("✅ Conexión exitosa con FreeLLMAPI")
 
     except Exception as e:
         print(f"❌ Error: {e}")
         print("\nVerifica que:")
-        print("1. FreeLLMAPI esté corriendo en http://localhost:3001")
+        print("1. FreeLLMAPI esté corriendo en http://localhost:31415")
         print("2. El archivo .env exista en la raíz del proyecto")
         print("3. La variable OPENAI_BASE_URL esté configurada correctamente")
 

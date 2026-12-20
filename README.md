@@ -33,12 +33,12 @@
 - [x] **2.3** Function Calling en Java - Exponer métodos Java como herramientas
 - [x] **2.4** Lab Asistente Portales - Microservicio de soporte para portales
 
-### Módulo 3 - RAG Python (5 lecciones)
-- [ ] **3.1** Embeddings con OpenAI - Creación de vectores semánticos
-- [ ] **3.2** Vector Database (FAISS) - Almacenamiento y búsqueda eficiente
-- [ ] **3.3** RAG Pipeline - Construcción de sistemas de recuperación
-- [ ] **3.4** FastAPI + Pydantic - APIs REST con validación de datos
-- [ ] **3.5** Lab Logs - Práctica con RAG documental
+### Módulo 3 - Python desde cero (5 lecciones)
+- [ ] **3.1** Python para Desarrolladores Java - Sintaxis básica, listas, diccionarios y venv
+- [ ] **3.2** Clases, Pydantic y JSON - DTOs, validación y manejo de archivos
+- [ ] **3.3** Consumo de APIs y Async/Await - Llamadas HTTP y SDK de OpenAI
+- [ ] **3.4** Embeddings y RAG Simple - Vectores semánticos y pipelines de recuperación
+- [ ] **3.5** Lab Buscador de Documentación - Proyecto integrador con RAG
 
 ### Módulo 4 - Agentes MCP (5 lecciones)
 - [ ] **4.1** Tool Calling avanzado - Patrones complejos de herramientas
@@ -94,12 +94,13 @@ ai-enterprise-roadmap/
 ├── docs/                       # Documentación de lecciones
 │   ├── modulo-01-fundamentos/  # Lecciones 1.1-1.5
 │   ├── modulo-02-spring-ai/    # Lecciones 2.1-2.4
-│   ├── modulo-03-rag-python/   # Lecciones 3.1-3.5
+│   ├── modulo-03-python-desde-cero/  # Lecciones 3.1-3.5
 │   ├── modulo-04-agentes-mcp/  # Lecciones 4.1-4.5
 │   └── modulo-05-proyecto-final/# Lecciones 5.1-5.2
 ├── labs/                       # Laboratorios prácticos
 │   ├── java-spring-ai/         # Proyecto Maven Java
 │   └── python-ai-lab/          # Entorno Python
+│       └── modulo03/           # Scripts del Módulo 3
 └── .lunacode/                  # Configuración Luna Code
 ```
 
@@ -137,8 +138,12 @@ source venv/bin/activate  # Linux/Mac
 # Instalar dependencias
 pip install -r requirements.txt
 
-# Ejecutar scripts
-python src/main.py
+# Ejecutar scripts del Módulo 3
+python modulo03/01_fundamentos_java_to_python.py
+python modulo03/02_pydantic_dto_parser.py
+python modulo03/03_cliente_llm_async.py
+python modulo03/04_rag_documentacion.py
+python modulo03/05_lab_buscador_docs.py
 ```
 
 ---

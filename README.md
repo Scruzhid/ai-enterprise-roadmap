@@ -28,10 +28,10 @@
 - [ ] **1.5** Harness y Agentes de IA - Arquitectura de ejecución
 
 ### Módulo 2 - Spring AI (4 lecciones)
-- [ ] **2.1** Spring AI + Java 21 - Configuración básica y dependencias
-- [ ] **2.2** ChatClient - Implementación de clientes de chat
-- [ ] **2.3** Streaming y Tool Calling - Respuestas en tiempo real y herramientas
-- [ ] **2.4** Integración con Liferay - Adaptación a portales empresariales
+- [x] **2.1** ChatClient y Prompts - Uso de ChatClient fluido y plantillas parametrizadas
+- [x] **2.2** Memoria Conversacional y Advisors - ChatMemory y interceptores
+- [x] **2.3** Function Calling en Java - Exponer métodos Java como herramientas
+- [x] **2.4** Lab Asistente Portales - Microservicio de soporte para portales
 
 ### Módulo 3 - RAG Python (5 lecciones)
 - [ ] **3.1** Embeddings con OpenAI - Creación de vectores semánticos

@@ -1,14 +1,13 @@
 spring:
-  application:
-    name: java-spring-ai-lab
-
   ai:
     openai:
-      base-url: ${OPENAI_BASE_URL:http://localhost:31415/v1}
+      base-url: ${OPENAI_BASE_URL:http://localhost:3001/v1}
       api-key: ${OPENAI_API_KEY:local-key}
       chat:
         options:
           model: ${OPENAI_MODEL:auto}
+          temperature: 0.7
+          max-tokens: 1000
 
 server:
   port: 8080

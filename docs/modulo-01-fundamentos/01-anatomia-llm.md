@@ -43,9 +43,23 @@ Asegúrate de tener FreeLLMAPI corriendo en `http://localhost:31415/v1`
 ### Paso 2: Petición Básica en Python
 Crea `labs/python-ai-lab/01_basic_request.py`:
 
+```bash
+# Terminal para ejecutar el script
+source .venv/bin/activate
+python labs/python-ai-lab/01_basic_request.py
+```
+
 ```python
+from pathlib import Path
+from dotenv import load_dotenv
+
 import os
 from openai import OpenAI
+
+# Cargar variables de entorno desde la raíz del proyecto
+project_root = Path(__file__).parent.parent.parent
+env_path = project_root / '.env'
+load_dotenv(dotenv_path=env_path)
 
 # Configuración estándar
 client = OpenAI(
@@ -84,12 +98,20 @@ stream = client.chat.completions.create(
 )
 
 for chunk in stream:
-    if chunk.choices[0].delta.content is not None:
+    if chunk.choices and chunk.choices[0].delta.content:
         print(chunk.choices[0].delta.content, end="")
 ```
 
 ### Paso 4: Petición en Java
 Crea `labs/java-spring-ai/src/main/java/com/example/llm/BasicRequest.java`:
+
+```bash
+# Terminal para ejecutar el proyecto Java
+export OPENAI_BASE_URL=http://localhost:31415/v1
+export OPENAI_API_KEY=local-key
+export OPENAI_MODEL=auto
+mvn spring-boot:run
+```
 
 ```java
 import org.springframework.ai.chat.client.ChatClient;

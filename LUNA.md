@@ -30,3 +30,9 @@
 3. **Formato de lecciones:** Cada archivo `.md` dentro de `docs/` debe incluir: Duración estimada (≤ 30 min), Objetivos, Teoría directa con ejemplos en Java/Python, Ejercicio práctico paso a paso, Recursos de apoyo opcionales (HolaMundo / MoureDev) y Checklist de cierre.
 4. **Archivos de reglas:** Siempre crear o actualizar `COPILOT.md` con instrucciones específicas para el agente (rol, estilo de código, prioridades, reglas de negocio).
 5. **Python para Java:** En módulos de Python, siempre incluir analogías con Java (ArrayList vs list, HashMap vs dict, @dataclass vs Record, etc.).
+6. **Ejecutabilidad 100%:** Todos los scripts de Python deben incluir al principio:
+   - `from pathlib import Path`
+   - `from dotenv import load_dotenv`
+   - Cargar explícitamente el `.env` de la raíz del proyecto: `load_dotenv(Path(__file__).resolve().parents[2] / '.env')` (ajustando `parents` según la profundidad real de cada script).
+   - En todos los bucles de streaming (`for chunk in stream:`), usar siempre la validación segura: `if chunk.choices and chunk.choices[0].delta.content:`
+   - En todas las lecciones `.md`, antes de cada bloque de ejercicio práctico, incluir el bloque de terminal exacto para ejecutarlo desde cero (activando `source .venv/bin/activate` en Python o cargando variables del `.env` antes de `mvn spring-boot:run` en Java).

@@ -12,11 +12,18 @@ Conexión estándar: lee OPENAI_BASE_URL, OPENAI_API_KEY y OPENAI_MODEL
 desde variables de entorno (valores por defecto: localhost:31415/v1, local-key, auto).
 """
 
+from pathlib import Path
+from dotenv import load_dotenv
+
 import asyncio
 import os
-from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+
+# Cargar variables de entorno desde la raíz del proyecto
+project_root = Path(__file__).parent.parent.parent
+env_path = project_root / '.env'
+load_dotenv(dotenv_path=env_path)
 
 # Directorio de prueba (analogía: valor por defecto de application.properties)
 DIRECTORIO_PRUEBA = Path(os.getenv("DIRECTORIO_BASE", "/tmp/lab-auditor"))

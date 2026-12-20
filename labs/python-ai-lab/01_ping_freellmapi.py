@@ -3,10 +3,16 @@ Prueba de conexión a FreeLLMAPI (OpenAI compatible)
 Lee .env desde la raíz del proyecto y hace una petición en streaming.
 """
 
-import os
 from pathlib import Path
 from dotenv import load_dotenv
+
+import os
 from openai import OpenAI
+
+# Cargar variables de entorno desde la raíz del proyecto
+project_root = Path(__file__).parent.parent.parent
+env_path = project_root / '.env'
+load_dotenv(dotenv_path=env_path)
 
 
 def main():

@@ -12,11 +12,18 @@ Conexión estándar: lee OPENAI_BASE_URL, OPENAI_API_KEY y OPENAI_MODEL
 desde variables de entorno (valores por defecto: localhost:31415/v1, local-key, auto).
 """
 
-from mcp.server.fastmcp import FastMCP
 from pathlib import Path
+from dotenv import load_dotenv
+
+from mcp.server.fastmcp import FastMCP
 import os
 import re
 import json
+
+# Cargar variables de entorno desde la raíz del proyecto
+project_root = Path(__file__).parent.parent.parent
+env_path = project_root / '.env'
+load_dotenv(dotenv_path=env_path)
 
 # ============================================================================
 # CONFIGURACIÓN (analogía: application.properties / application.yml)

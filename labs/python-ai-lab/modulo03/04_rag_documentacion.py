@@ -3,10 +3,17 @@ Ejercicio: Embeddings y RAG Simple
 Analogías con Java explicadas en comentarios
 """
 
+from pathlib import Path
+from dotenv import load_dotenv
+
 import numpy as np
 import json
-from pathlib import Path
 from openai import OpenAI
+
+# Cargar variables de entorno desde la raíz del proyecto
+project_root = Path(__file__).parent.parent.parent
+env_path = project_root / '.env'
+load_dotenv(dotenv_path=env_path)
 
 # Configuración
 BASE_URL = "http://localhost:31415/v1"

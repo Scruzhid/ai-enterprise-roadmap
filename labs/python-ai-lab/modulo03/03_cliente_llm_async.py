@@ -3,11 +3,19 @@ Ejercicio: Consumo de APIs y Async/Await
 Analogías con Java explicadas en comentarios
 """
 
+from pathlib import Path
+from dotenv import load_dotenv
+
 import asyncio
 import time
 from openai import OpenAI, AsyncOpenAI
 from openai import OpenAIError
 import os
+
+# Cargar variables de entorno desde la raíz del proyecto
+project_root = Path(__file__).parent.parent.parent
+env_path = project_root / '.env'
+load_dotenv(dotenv_path=env_path)
 
 # Configuración desde variables de entorno
 BASE_URL = os.getenv("OPENAI_BASE_URL", "http://localhost:31415/v1")

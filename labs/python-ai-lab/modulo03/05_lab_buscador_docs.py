@@ -3,12 +3,19 @@ Lab: Buscador de Documentación con RAG
 Sistema completo para buscar y responder preguntas sobre documentación técnica
 """
 
+from pathlib import Path
+from dotenv import load_dotenv
+
 import os
 import json
 import numpy as np
-from pathlib import Path
 from openai import OpenAI
 from typing import List, Tuple, Dict
+
+# Cargar variables de entorno desde la raíz del proyecto
+project_root = Path(__file__).parent.parent.parent
+env_path = project_root / '.env'
+load_dotenv(dotenv_path=env_path)
 
 # Configuración
 BASE_URL = os.getenv("OPENAI_BASE_URL", "http://localhost:31415/v1")

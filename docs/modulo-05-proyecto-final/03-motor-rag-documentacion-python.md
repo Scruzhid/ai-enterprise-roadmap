@@ -89,7 +89,7 @@ class Settings(BaseSettings):
 
     # Configuración de la API de OpenAI (usada para embeddings)
     openai_api_key: str = "local-key"
-    openai_base_url: str = "http://localhost:3001/v1"
+    openai_base_url: str = "http://localhost:31415/v1"
     openai_model: str = "auto"
 
     # Configuración de la base de datos vectorial
@@ -286,7 +286,7 @@ class ServicioVectorDB:
         from src.core.embeddings import ServicioEmbeddings
         embeddings_service = ServicioEmbeddings(
             api_key="local-key",
-            base_url="http://localhost:3001/v1",
+            base_url="http://localhost:31415/v1",
             model="auto"
         )
         embedding = embeddings_service.generar_embedding(contenido)
@@ -317,7 +317,7 @@ class ServicioVectorDB:
         # Generar embedding del texto de búsqueda
         embeddings_service = ServicioEmbeddings(
             api_key="local-key",
-            base_url="http://localhost:3001/v1",
+            base_url="http://localhost:31415/v1",
             model="auto"
         )
         embedding_busqueda = embeddings_service.generar_embedding(texto_busqueda)

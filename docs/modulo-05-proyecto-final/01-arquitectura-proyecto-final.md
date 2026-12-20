@@ -35,7 +35,7 @@
 │  │ 1. ChatClient - Orquestador principal                 │  │
 │  │ 2. Validación estructurada de riesgos                 │  │
 │  │ 3. Métricas de código (complexity, duplicación)       │  │
-│  │ 4. Integración con FreeLLMAPI (http://localhost:3001) │  │
+│  │ 4. Integración con FreeLLMAPI (http://localhost:31415) │  │
 │  └──────────────────────────────────────────────────────┘  │
 └──────────────────────┬──────────────────────────────────────┘
                        │
@@ -55,7 +55,7 @@
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
 │              FreeLLMAPI (Motor LLM Local)                    │
-│  http://localhost:3001/v1                                    │
+│  http://localhost:31415/v1                                    │
 │  Modelo: auto                                               │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -100,7 +100,7 @@
 **Propósito:** Proveer el modelo LLM para generar la revisión.
 
 **Configuración:**
-- Endpoint: `http://localhost:3001/v1`
+- Endpoint: `http://localhost:31415/v1`
 - Modelo: `auto`
 - API Key: `local-key`
 
@@ -257,7 +257,7 @@ Crea `docs/modulo-05-proyecto-final/diagrama-componentes.md`:
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
 │              FreeLLMAPI (Motor LLM Local)                    │
-│  http://localhost:3001/v1                                    │
+│  http://localhost:31415/v1                                    │
 │  Modelo: auto                                               │
 └─────────────────────────────────────────────────────────────┘
 ```

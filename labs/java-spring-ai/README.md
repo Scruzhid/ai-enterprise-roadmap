@@ -6,11 +6,11 @@ Laboratorio de Spring Boot 3.4+ con Spring AI integrado a FreeLLMAPI local.
 - **Java 21**
 - **Spring Boot 3.4.1**
 - **Spring AI 1.0.0-M5**
-- **FreeLLMAPI** (`http://localhost:3001/v1`)
+- **FreeLLMAPI** (`http://localhost:31415/v1`)
 
 ## Configuración
 Las variables de entorno se pueden sobrescribir:
-- `OPENAI_BASE_URL`: URL del endpoint local (default: `http://localhost:3001/v1`)
+- `OPENAI_BASE_URL`: URL del endpoint local (default: `http://localhost:31415/v1`)
 - `OPENAI_API_KEY`: API key (default: `local-key`)
 - `OPENAI_MODEL`: Modelo a usar (default: `auto`)
 

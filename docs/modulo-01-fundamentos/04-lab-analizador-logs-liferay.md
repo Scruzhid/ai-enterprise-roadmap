@@ -26,7 +26,7 @@ from openai import OpenAI
 import json
 
 def analizar_log(log_content):
-    client = OpenAI(base_url="http://localhost:3001/v1", api_key="local-key")
+    client = OpenAI(base_url="http://localhost:31415/v1", api_key="local-key")
     
     prompt = f"""
     Analiza el siguiente log de Liferay y devuelve un JSON con:

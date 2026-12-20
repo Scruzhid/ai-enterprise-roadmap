@@ -30,7 +30,7 @@ Crea `labs/python-ai-lab/02_context_management.py`:
 import os
 from openai import OpenAI
 
-client = OpenAI(base_url=os.getenv("OPENAI_BASE_URL", "http://localhost:3001/v1"), api_key="local-key")
+client = OpenAI(base_url=os.getenv("OPENAI_BASE_URL", "http://localhost:31415/v1"), api_key="local-key")
 
 history = [
     {"role": "system", "content": "Eres un asistente técnico de Liferay."}

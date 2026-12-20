@@ -71,7 +71,7 @@ echo "🚀 Iniciando CodeLens AI..."
 
 # 1. Iniciar FreeLLMAPI (si no está corriendo)
 echo "📡 Iniciando FreeLLMAPI..."
-if ! curl -s http://localhost:3001/v1/models > /dev/null; then
+if ! curl -s http://localhost:31415/v1/models > /dev/null; then
     echo "FreeLLMAPI no está corriendo. Por favor, inicia FreeLLMAPI primero."
     exit 1
 fi
@@ -352,7 +352,7 @@ echo "🎉 Prueba completada con éxito!"
 `labs/proyecto-final/.env.example`:
 ```bash
 # Configuración de FreeLLMAPI
-OPENAI_BASE_URL=http://localhost:3001/v1
+OPENAI_BASE_URL=http://localhost:31415/v1
 OPENAI_API_KEY=local-key
 OPENAI_MODEL=auto
 
@@ -406,7 +406,7 @@ Sistema de revisión técnica de Pull Requests con IA.
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
 │              FreeLLMAPI (Motor LLM Local)                    │
-│  http://localhost:3001/v1                                    │
+│  http://localhost:31415/v1                                    │
 │  Modelo: auto                                               │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -418,7 +418,7 @@ Sistema de revisión técnica de Pull Requests con IA.
 - Java 21+
 - Python 3.12+
 - Maven 3.8+
-- FreeLLMAPI corriendo en `http://localhost:3001/v1`
+- FreeLLMAPI corriendo en `http://localhost:31415/v1`
 
 ### Instalación
 
@@ -437,7 +437,7 @@ Sistema de revisión técnica de Pull Requests con IA.
 3. **Iniciar FreeLLMAPI:**
    ```bash
    # Consultar documentación de FreeLLMAPI para instalación
-   # Asegurar que está disponible en http://localhost:3001/v1
+   # Asegurar que está disponible en http://localhost:31415/v1
    ```
 
 ## 🚀 Ejecución

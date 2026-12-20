@@ -38,7 +38,7 @@ List<Double> embedding = embeddingModel.embed("Hola mundo");
 ```python
 from openai import OpenAI
 
-client = OpenAI(base_url="http://localhost:3001/v1", api_key="local-key")
+client = OpenAI(base_url="http://localhost:31415/v1", api_key="local-key")
 
 respuesta = client.embeddings.create(
     model="auto",
@@ -139,7 +139,7 @@ import numpy as np
 from openai import OpenAI
 
 # 1. Generar embeddings
-client = OpenAI(base_url="http://localhost:3001/v1", api_key="local-key")
+client = OpenAI(base_url="http://localhost:31415/v1", api_key="local-key")
 
 def generar_embedding(texto: str) -> list[float]:
     respuesta = client.embeddings.create(
@@ -212,7 +212,7 @@ from pathlib import Path
 from openai import OpenAI
 
 # Configuración
-BASE_URL = "http://localhost:3001/v1"
+BASE_URL = "http://localhost:31415/v1"
 API_KEY = "local-key"
 MODEL = "auto"
 

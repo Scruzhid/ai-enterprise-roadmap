@@ -25,7 +25,7 @@ class ContextResponse(BaseModel):
 
 # Variables de entorno
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "local-key")
-OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "http://localhost:3001/v1")
+OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "http://localhost:31415/v1")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "auto")
 
 @app.get("/")

@@ -12,9 +12,9 @@
 
 ## 🛠️ Stack Técnico Obligatorio
 
-- **Core Empresarial:** Java 21 + Spring Boot 3.4+ + Spring AI (compatible con endpoint OpenAI local `http://localhost:3001/v1`)
+- **Core Empresarial:** Java 21 + Spring Boot 3.4+ + Spring AI (compatible con endpoint OpenAI local `http://localhost:31415/v1`)
 - **Ecosistema IA / Agentes:** Python 3.12+ + FastAPI + Pydantic + SDK oficial de OpenAI / MCP
-- **Motor LLM Local:** FreeLLMAPI en `http://localhost:3001/v1` usando el alias de modelo `auto`
+- **Motor LLM Local:** FreeLLMAPI en `http://localhost:31415/v1` usando el alias de modelo `auto`
 
 ---
 
@@ -62,7 +62,7 @@
 
 1. **Java 21** - JDK 21 o superior
 2. **Python 3.12+** - Python 3.12 o superior
-3. **FreeLLMAPI** - Motor LLM local en `http://localhost:3001/v1`
+3. **FreeLLMAPI** - Motor LLM local en `http://localhost:31415/v1`
 4. **Maven 3.8+** - Gestor de dependencias para Java
 5. **pip** - Gestor de paquetes para Python
 
@@ -83,7 +83,7 @@
 3. **Iniciar FreeLLMAPI:**
    ```bash
    # Consultar documentación de FreeLLMAPI para instalación
-   # Asegurar que está disponible en http://localhost:3001/v1
+   # Asegurar que está disponible en http://localhost:31415/v1
    ```
 
 ### Estructura del Repositorio

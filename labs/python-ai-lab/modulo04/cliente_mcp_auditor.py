@@ -9,7 +9,7 @@ Analogía con Java:
 - session.initialize()          ≈  Handshake / configuración inicial
 
 Conexión estándar: lee OPENAI_BASE_URL, OPENAI_API_KEY y OPENAI_MODEL
-desde variables de entorno (valores por defecto: localhost:3001/v1, local-key, auto).
+desde variables de entorno (valores por defecto: localhost:31415/v1, local-key, auto).
 """
 
 import asyncio

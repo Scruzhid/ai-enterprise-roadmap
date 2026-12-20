@@ -10,7 +10,7 @@ from openai import OpenAIError
 import os
 
 # Configuración desde variables de entorno
-BASE_URL = os.getenv("OPENAI_BASE_URL", "http://localhost:3001/v1")
+BASE_URL = os.getenv("OPENAI_BASE_URL", "http://localhost:31415/v1")
 API_KEY = os.getenv("OPENAI_API_KEY", "local-key")
 MODEL = os.getenv("OPENAI_MODEL", "auto")
 

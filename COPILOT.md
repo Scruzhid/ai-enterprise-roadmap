@@ -98,7 +98,7 @@ python src/main.py         # Ejecutar script
 
 ## Variables de Entorno
 
-- `OPENAI_BASE_URL`: `http://localhost:3001/v1` (por defecto)
+- `OPENAI_BASE_URL`: `http://localhost:31415/v1` (por defecto)
 - `OPENAI_API_KEY`: `local-key` (por defecto)
 - `OPENAI_MODEL`: `auto` (por defecto)
 

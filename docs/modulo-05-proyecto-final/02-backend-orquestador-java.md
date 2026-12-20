@@ -92,7 +92,7 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties(prefix = "codelens")
 public class Configuracion {
     private String ragUrl = "http://localhost:8000";
-    private String llmBaseUrl = "http://localhost:3001/v1";
+    private String llmBaseUrl = "http://localhost:31415/v1";
     private String llmModel = "auto";
 
     public String getRagUrl() {
@@ -308,7 +308,7 @@ spring:
     name: codelens-backend
   ai:
     openai:
-      base-url: http://localhost:3001/v1
+      base-url: http://localhost:31415/v1
       api-key: local-key
       chat:
         options:
@@ -316,7 +316,7 @@ spring:
 
 codelens:
   rag-url: http://localhost:8000
-  llm-base-url: http://localhost:3001/v1
+  llm-base-url: http://localhost:31415/v1
   llm-model: auto
 
 server:

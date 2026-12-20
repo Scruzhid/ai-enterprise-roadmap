@@ -34,7 +34,7 @@ class DiagnosticoError(BaseModel):
     severidad: str = Field(description="Alta, Media o Baja")
     descripcion: str = Field(description="Breve explicación del error")
 
-client = OpenAI(base_url="http://localhost:3001/v1", api_key="local-key")
+client = OpenAI(base_url="http://localhost:31415/v1", api_key="local-key")
 
 response = client.chat.completions.create(
     model="auto",

@@ -9,7 +9,7 @@ from pathlib import Path
 from openai import OpenAI
 
 # Configuración
-BASE_URL = "http://localhost:3001/v1"
+BASE_URL = "http://localhost:31415/v1"
 API_KEY = "local-key"
 MODEL = "auto"
 

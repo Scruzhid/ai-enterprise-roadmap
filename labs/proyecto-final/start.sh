@@ -28,8 +28,8 @@ if ! command -v mvn &> /dev/null; then
 fi
 
 # Verificar FreeLLMAPI
-if ! curl -s http://localhost:3001/v1/models > /dev/null; then
-    echo "❌ FreeLLMAPI no encontrado en http://localhost:3001/v1"
+if ! curl -s http://localhost:31415/v1/models > /dev/null; then
+    echo "❌ FreeLLMAPI no encontrado en http://localhost:31415/v1"
     echo "Por favor, inicie FreeLLMAPI antes de continuar"
     exit 1
 fi

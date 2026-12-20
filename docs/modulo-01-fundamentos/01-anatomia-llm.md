@@ -38,7 +38,7 @@ Una petición a un LLM sigue un formato JSON estándar con los siguientes compon
 ## Ejercicio Práctico
 
 ### Paso 1: Configuración del Entorno
-Asegúrate de tener FreeLLMAPI corriendo en `http://localhost:3001/v1`
+Asegúrate de tener FreeLLMAPI corriendo en `http://localhost:31415/v1`
 
 ### Paso 2: Petición Básica en Python
 Crea `labs/python-ai-lab/01_basic_request.py`:
@@ -49,7 +49,7 @@ from openai import OpenAI
 
 # Configuración estándar
 client = OpenAI(
-    base_url=os.getenv("OPENAI_BASE_URL", "http://localhost:3001/v1"),
+    base_url=os.getenv("OPENAI_BASE_URL", "http://localhost:31415/v1"),
     api_key=os.getenv("OPENAI_API_KEY", "local-key"),
 )
 

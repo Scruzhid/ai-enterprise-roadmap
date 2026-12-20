@@ -93,7 +93,7 @@ spring:
     name: mi-aplicacion
   ai:
     openai:
-      base-url: http://localhost:3001/v1
+      base-url: http://localhost:31415/v1
       api-key: local-key
       chat:
         options:

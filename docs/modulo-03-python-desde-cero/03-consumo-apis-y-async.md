@@ -10,7 +10,7 @@
 - Consumir APIs HTTP en Python
 - Entender `async/await` en Python
 - Usar el SDK oficial de OpenAI
-- Conectar con FreeLLMAPI (http://localhost:3001/v1)
+- Conectar con FreeLLMAPI (http://localhost:31415/v1)
 - Manejar respuestas asíncronas
 
 ---
@@ -96,7 +96,7 @@ pip install openai
 import org.springframework.ai.openai.OpenAiChatClient;
 import org.springframework.ai.openai.api.OpenAiApi;
 
-OpenAiApi api = new OpenAiApi("http://localhost:3001/v1", "local-key");
+OpenAiApi api = new OpenAiApi("http://localhost:31415/v1", "local-key");
 OpenAiChatClient chatClient = new OpenAiChatClient(api);
 String respuesta = chatClient.call("Hola");
 ```
@@ -106,7 +106,7 @@ String respuesta = chatClient.call("Hola");
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="http://localhost:3001/v1",
+    base_url="http://localhost:31415/v1",
     api_key="local-key"
 )
 
@@ -135,7 +135,7 @@ pip install openai
 from openai import AsyncOpenAI
 
 client = AsyncOpenAI(
-    base_url="http://localhost:3001/v1",
+    base_url="http://localhost:31415/v1",
     api_key="local-key"
 )
 
@@ -183,7 +183,7 @@ from openai import OpenAIError
 import os
 
 # Configuración desde variables de entorno
-BASE_URL = os.getenv("OPENAI_BASE_URL", "http://localhost:3001/v1")
+BASE_URL = os.getenv("OPENAI_BASE_URL", "http://localhost:31415/v1")
 API_KEY = os.getenv("OPENAI_API_KEY", "local-key")
 MODEL = os.getenv("OPENAI_MODEL", "auto")
 
@@ -346,8 +346,8 @@ python modulo03/03_cliente_llm_async.py
 
 4. **Prueba con FreeLLMAPI:**
 ```bash
-# Asegúrate de que FreeLLMAPI esté corriendo en http://localhost:3001/v1
-curl http://localhost:3001/v1/models
+# Asegúrate de que FreeLLMAPI esté corriendo en http://localhost:31415/v1
+curl http://localhost:31415/v1/models
 ```
 
 ---

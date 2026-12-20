@@ -98,7 +98,7 @@ Eres un desarrollador Senior Java con experiencia en Spring Boot y Liferay 7.4.
 Optimizar el flujo de trabajo con Luna Code para refactorizar una clase Java usando un Agente de IA.
 
 ### Paso 1: Preparar el entorno
-Asegúrate de tener FreeLLMAPI corriendo en `http://localhost:3001/v1`
+Asegúrate de tener FreeLLMAPI corriendo en `http://localhost:31415/v1`
 
 ### Paso 2: Crear un archivo de reglas
 Crea `COPILOT.md` en la raíz del proyecto con las siguientes instrucciones:

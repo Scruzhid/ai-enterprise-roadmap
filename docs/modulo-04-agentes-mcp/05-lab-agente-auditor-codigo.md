@@ -52,7 +52,7 @@ Este lab combina todo lo aprendido en el Módulo 4:
 
 ```properties
 # Configuración de FreeLLMAPI
-spring.ai.openai.base-url=http://localhost:3001/v1
+spring.ai.openai.base-url=http://localhost:31415/v1
 spring.ai.openai.api-key=local-key
 spring.ai.openai.chat.model=auto
 

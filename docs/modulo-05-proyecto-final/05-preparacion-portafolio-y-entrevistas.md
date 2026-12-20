@@ -99,7 +99,7 @@ Sistema de revisión técnica de Pull Requests que utiliza LLMs para analizar c�
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
 │              FreeLLMAPI (Motor LLM Local)                    │
-│  http://localhost:3001/v1                                    │
+│  http://localhost:31415/v1                                    │
 │  Modelo: auto                                               │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -123,7 +123,7 @@ Sistema de revisión técnica de Pull Requests que utiliza LLMs para analizar c�
 ### Motor LLM
 - **FreeLLMAPI**: Motor LLM local
 - **Modelo**: auto
-- **Endpoint**: http://localhost:3001/v1
+- **Endpoint**: http://localhost:31415/v1
 
 ## 📦 Instalación
 
@@ -132,7 +132,7 @@ Sistema de revisión técnica de Pull Requests que utiliza LLMs para analizar c�
 - Java 21+
 - Python 3.12+
 - Maven 3.8+
-- FreeLLMAPI corriendo en `http://localhost:3001/v1`
+- FreeLLMAPI corriendo en `http://localhost:31415/v1`
 
 ### Instalación
 
@@ -151,7 +151,7 @@ Sistema de revisión técnica de Pull Requests que utiliza LLMs para analizar c�
 3. **Iniciar FreeLLMAPI:**
    ```bash
    # Consultar documentación de FreeLLMAPI para instalación
-   # Asegurar que está disponible en http://localhost:3001/v1
+   # Asegurar que está disponible en http://localhost:31415/v1
    ```
 
 ## 🚀 Ejecución
@@ -349,7 +349,7 @@ mkdir -p labs/proyecto-final/diagramas
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
 │              FreeLLMAPI (Motor LLM Local)                    │
-│  http://localhost:3001/v1                                    │
+│  http://localhost:31415/v1                                    │
 │  Modelo: auto                                               │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -395,7 +395,7 @@ mkdir -p labs/proyecto-final/diagramas
 ### Motor LLM
 - FreeLLMAPI
 - Modelo: auto
-- Endpoint: http://localhost:3001/v1
+- Endpoint: http://localhost:31415/v1
 ```
 
 ### Paso 3: Crear capturas de pantalla
@@ -455,7 +455,7 @@ mkdir -p labs/proyecto-final/capturas
 ### Motor LLM
 - **FreeLLMAPI**: Motor LLM local para privacidad y costos reducidos
 - **Modelo**: auto
-- **Endpoint**: http://localhost:3001/v1
+- **Endpoint**: http://localhost:31415/v1
 
 ## Arquitectura (2 minutos)
 

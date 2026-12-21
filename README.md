@@ -78,13 +78,17 @@
 2. **Configurar variables de entorno:**
    ```bash
    cp .env.example .env
-   # Editar . según tu configuración
+   # Editar .env y ajustar los valores según tu entorno:
+   # - OPENAI_BASE_URL=http://localhost:31415/v1   (Python)
+   # - OPENAI_BASE_URL=http://localhost:31415      (Spring AI / Java)
+   # - OPENAI_API_KEY=freellmapi-...               (API Key local de FreeLLMAPI)
+   # - OPENAI_MODEL=auto
    ```
 
 3. **Iniciar FreeLLMAPI:**
    ```bash
    # Consultar documentación de FreeLLMAPI para instalación
-   # Asegurar que está disponible en http://localhost:31415/v1
+   # Asegurar que el motor LLM local está disponible en http://localhost:31415/v1
    ```
 
 ### Estructura del Repositorio
@@ -124,36 +128,40 @@ ai-enterprise-roadmap/
 
 ### Comandos de Ejecución
 
-#### Java (Maven)
+#### Python (entorno virtual)
 ```bash
-# Compilar proyecto Java
-cd labs/java-spring-ai
-mvn clean compile
-
-# Ejecutar aplicación
-mvn spring-boot:run
-
-# Ejecutar pruebas
-mvn test
-```
-
-#### Python (venv)
-```bash
-# Crear entorno virtual
+# 1. Crear el entorno virtual
 cd labs/python-ai-lab
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# venv\Scripts\activate   # Windows
+python3 -m venv .venv
 
-# Instalar dependencias
+# 2. Activar el entorno virtual (Linux/Mac)
+source .venv/bin/activate
+# En Windows: .venv\Scripts\activate
+
+# 3. Instalar dependencias
 pip install -r requirements.txt
 
-# Ejecutar scripts del Módulo 3
+# 4. Ejecutar scripts del Módulo 3
 python modulo03/01_fundamentos_java_to_python.py
 python modulo03/02_pydantic_dto_parser.py
 python modulo03/03_cliente_llm_async.py
 python modulo03/04_rag_documentacion.py
 python modulo03/05_lab_buscador_docs.py
+```
+
+#### Java (Maven)
+```bash
+# 1. Entrar al laboratorio Java
+cd labs/java-spring-ai
+
+# 2. Compilar el proyecto
+mvn clean compile
+
+# 3. Arrancar la aplicación Spring Boot
+mvn spring-boot:run
+
+# 4. Verificar el endpoint de salud (en otra terminal)
+curl http://localhost:8080/api/ai/ping
 ```
 
 ---

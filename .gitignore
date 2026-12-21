@@ -60,6 +60,9 @@ htmlcov/
 
 # OS
 .DS_Store
+
+# VS Code
+.vscode/
 .DS_Store?
 ._*
 .Spotlight-V100

@@ -36,3 +36,9 @@
    - Cargar explícitamente el `.env` de la raíz del proyecto: `load_dotenv(Path(__file__).resolve().parents[2] / '.env')` (ajustando `parents` según la profundidad real de cada script).
    - En todos los bucles de streaming (`for chunk in stream:`), usar siempre la validación segura: `if chunk.choices and chunk.choices[0].delta.content:`
    - En todas las lecciones `.md`, antes de cada bloque de ejercicio práctico, incluir el bloque de terminal exacto para ejecutarlo desde cero (activando `source .venv/bin/activate` en Python o cargando variables del `.env` antes de `mvn spring-boot:run` en Java).
+7. **Estándar obligatorio para ejercicios prácticos:** Cada sección de Ejercicio Práctico en los archivos `.md` de `docs/` debe incluir:
+   - Paso 1 (Requisitos): verificar servicios activos y archivos de configuración (`.env`).
+   - Paso 2 (Python): código completo con `load_dotenv` apuntando al `.env` de la raíz y validación segura `if chunk.choices and chunk.choices[0].delta.content:` en bucles de streaming, más el bloque exacto de terminal para ejecutarlo.
+   - Paso 3 (Java): código completo con declaración `package` explícita, más el prompt exacto para generarlo con Luna Code.
+   - Paso 4 (Ejecución y pruebas): comandos exactos de arranque y `curl`, más subsección "Resultado esperado" detallando el arranque del servidor y las respuestas esperadas de cada endpoint.
+   - Cada paso debe incluir una subsección "Resultado esperado" explicando qué debe imprimirse o mostrarse por consola.

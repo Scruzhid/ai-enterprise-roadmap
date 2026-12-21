@@ -37,16 +37,15 @@ Una petición a un LLM sigue un formato JSON estándar con los siguientes compon
 
 ## Ejercicio Práctico
 
-### Paso 1: Configuración del Entorno
-Asegúrate de tener FreeLLMAPI corriendo en `http://localhost:31415/v1`
+### Paso 1: Requisitos
+Verificar que FreeLLMAPI está activo en http://localhost:31415 y que .env existe en la raíz con OPENAI_API_KEY real.
 
-### Paso 2: Petición Básica en Python
-Crea `labs/python-ai-lab/01_basic_request.py`:
+### Paso 2: Python — petición simple y streaming
+Incluir el código completo de labs/python-ai-lab/01_basic_request.py con load_dotenv apuntando al .env de la raíz y la validación segura if chunk.choices and chunk.choices[0].delta.content:.
 
 ```bash
 # Terminal para ejecutar el script
-source .venv/bin/activate
-python labs/python-ai-lab/01_basic_request.py
+cd labs/python-ai-lab && source .venv/bin/activate && python 01_basic_request.py
 ```
 
 ```python
@@ -57,7 +56,7 @@ import os
 from openai import OpenAI
 
 # Cargar variables de entorno desde la raíz del proyecto
-project_root = Path(__file__).parent.parent.parent
+project_root = Path(__file__).resolve().parents[2]
 env_path = project_root / '.env'
 load_dotenv(dotenv_path=env_path)
 
@@ -80,12 +79,7 @@ response = client.chat.completions.create(
 
 print("Respuesta del LLM:")
 print(response.choices[0].message.content)
-```
 
-### Paso 3: Petición con Streaming
-Modifica el archivo para incluir streaming:
-
-```python
 # Petición con streaming
 print("\nRespuesta con streaming:")
 stream = client.chat.completions.create(
@@ -102,18 +96,17 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="")
 ```
 
-### Paso 4: Petición en Java
-Crea `labs/java-spring-ai/src/main/java/com/example/llm/BasicRequest.java`:
+#### Resultado esperado
+El script debe imprimir:
+1. La respuesta simple sobre tokens en 3 puntos
+2. La respuesta streaming sobre fine-tuning, mostrando cada token en tiempo real sin saltos de línea innecesarios.
 
-```bash
-# Terminal para ejecutar el proyecto Java
-export OPENAI_BASE_URL=http://localhost:31415/v1
-export OPENAI_API_KEY=local-key
-export OPENAI_MODEL=auto
-mvn spring-boot:run
-```
+### Paso 3: Java + Spring AI — servicio y controlador REST
+Incluir el código completo con su declaración package com.example.llm; tanto para BasicRequest.java (con .stream().content().collectList().block()) como para BasicRequestController.java (GET /api/ai/basic y GET /api/ai/stream).
 
 ```java
+package com.example.llm;
+
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -150,6 +143,63 @@ public class BasicRequest {
     }
 }
 ```
+
+```java
+package com.example.llm;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/ai")
+public class BasicRequestController {
+
+    private final BasicRequest basicRequest;
+
+    public BasicRequestController(BasicRequest basicRequest) {
+        this.basicRequest = basicRequest;
+    }
+
+    @GetMapping("/basic")
+    public String basic() {
+        return basicRequest.simpleRequest();
+    }
+
+    @GetMapping("/stream")
+    public String stream() {
+        return basicRequest.streamingRequest();
+    }
+}
+```
+
+**Prompt para generar con Luna Code:**
+```
+Genera un servicio Spring AI con ChatClient y un controlador REST con dos endpoints:
+1. GET /api/ai/basic - petición simple
+2. GET /api/ai/stream - petición streaming
+Usa el mismo prompt que el ejemplo Python para mantener consistencia.
+```
+
+### Paso 4: Ejecución y pruebas con curl
+Incluir los comandos exactos (cd labs/java-spring-ai && mvn spring-boot:run en una terminal y curl http://localhost:8080/api/ai/basic + curl http://localhost:8080/api/ai/stream en otra).
+
+```bash
+# Terminal 1: Arrancar el servidor Spring Boot
+cd labs/java-spring-ai && mvn spring-boot:run
+
+# Terminal 2: Probar los endpoints
+curl http://localhost:8080/api/ai/basic
+curl http://localhost:8080/api/ai/stream
+```
+
+#### Resultado esperado
+- **Terminal 1**: Debe mostrar el arranque de Tomcat en el puerto 8080 con el mensaje "Started BasicRequestApplication"
+- **Terminal 2**: 
+  - `curl http://localhost:8080/api/ai/basic` debe devolver la respuesta simple sobre tokens en formato JSON
+  - `curl http://localhost:8080/api/ai/stream` debe devolver la respuesta streaming sobre fine-tuning en formato JSON
+
+Ambos endpoints deben responder con status 200 OK y el contenido de las respuestas generadas por el LLM.
 
 ## Recursos de Apoyo
 - [HolaMundo - OpenAI Python](https://holamundo.io/openai)

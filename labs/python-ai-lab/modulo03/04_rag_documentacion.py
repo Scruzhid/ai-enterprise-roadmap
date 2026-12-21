@@ -16,9 +16,9 @@ env_path = project_root / '.env'
 load_dotenv(dotenv_path=env_path)
 
 # Configuración
-BASE_URL = "http://localhost:31415/v1"
-API_KEY = "local-key"
-MODEL = "auto"
+BASE_URL = os.getenv("OPENAI_BASE_URL", "http://localhost:31415/v1")
+API_KEY = os.getenv("OPENAI_API_KEY", "local-key")
+MODEL = os.getenv("OPENAI_MODEL", "auto")
 
 
 # 1. Cliente de OpenAI

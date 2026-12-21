@@ -94,64 +94,201 @@ Eres un desarrollador Senior Java con experiencia en Spring Boot y Liferay 7.4.
 
 ## Ejercicio Práctico
 
-### Objetivo
-Optimizar el flujo de trabajo con Luna Code para refactorizar una clase Java usando un Agente de IA.
+### Paso 1: Requisitos
+Verificar que FreeLLMAPI está activo en http://localhost:31415 y que .env existe en la raíz con OPENAI_API_KEY real.
 
-### Paso 1: Preparar el entorno
-Asegúrate de tener FreeLLMAPI corriendo en `http://localhost:31415/v1`
+### Paso 2: Python — bucle de agente con herramientas
+Incluir el código completo de labs/python-ai-lab/05_harness_agent.py con load_dotenv apuntando al .env de la raíz y la validación segura if chunk.choices and chunk.choices[0].delta.content:.
 
-### Paso 2: Crear un archivo de reglas
-Crea `COPILOT.md` en la raíz del proyecto con las siguientes instrucciones:
-
-```markdown
-# COPILOT.md - Instrucciones para el Agente de IA
-
-## Rol
-Eres un desarrollador Senior Java con experiencia en Spring Boot y Liferay 7.4.
-
-## Estilo de Código
-- Usar Java 25 con Spring Boot 3.5+
-- Seguir convenciones de código de Google Java Style
-- Usar Lombok para reducir boilerplate
-- Inyectar dependencias con constructor injection
-
-## Reglas de Negocio
-- Validar siempre los datos de entrada con @Valid
-- Usar excepciones personalizadas para errores de negocio
-- Implementar logging con SLF4J
-- Usar DTOs para transferencia de datos
-
-## Prioridades
-1. Seguridad (OWASP Top 10)
-2. Rendimiento (caching, lazy loading)
-3. Mantenibilidad (clean code, DRY)
-```
-
-### Paso 3: Usar Luna Code en modo Plan
-En VS Code, abre el panel de Luna Code y:
-
-1. **Define el objetivo**: "Refactorizar la clase UserService para usar constructor injection en lugar de @Autowired"
-2. **Activa el modo Plan**: El agente primero propone un plan detallado
-3. **Revisa el plan**: Asegúrate de que el plan sigue las reglas de COPILOT.md
-4. **Aprueba y ejecuta**: El agente aplica los cambios
-
-### Paso 4: Verificar los cambios
 ```bash
-# Compilar el proyecto
-cd labs/java-spring-ai
-mvn clean compile
-
-# Ejecutar pruebas
-mvn test
+# Terminal para ejecutar el script
+cd labs/python-ai-lab && source .venv/bin/activate && python 05_harness_agent.py
 ```
 
-### Paso 5: Optimizar con contexto
-Ahora, usa el modo Auto para una tarea más compleja:
+```python
+from pathlib import Path
+from dotenv import load_dotenv
 
-1. **Define el objetivo**: "Crear un endpoint REST para crear usuarios con validación y logging"
-2. **Incluye contexto**: Selecciona el archivo `UserController.java` y `UserService.java`
-3. **Activa el modo Auto**: El agente ejecuta directamente
-4. **Verifica**: Revisa los cambios y ejecuta las pruebas
+import os
+from openai import OpenAI
+import json
+
+# Cargar variables de entorno desde la raíz del proyecto
+project_root = Path(__file__).resolve().parents[2]
+env_path = project_root / '.env'
+load_dotenv(dotenv_path=env_path)
+
+# Configuración estándar
+client = OpenAI(
+    base_url=os.getenv("OPENAI_BASE_URL", "http://localhost:31415/v1"),
+    api_key=os.getenv("OPENAI_API_KEY", "local-key"),
+)
+
+def buscar_documentacion(query):
+    """Simula una herramienta de búsqueda de documentación."""
+    return f"Documentación encontrada para: {query}"
+
+def agente_harness(objetivo):
+    """Bucle de agente: Planificar → Actuar → Observar."""
+    messages = [
+        {"role": "system", "content": "Eres un agente de IA. Usa las herramientas disponibles para cumplir el objetivo."},
+        {"role": "user", "content": objetivo}
+    ]
+
+    max_iteraciones = 3
+    for i in range(max_iteraciones):
+        print(f"\n--- Iteración {i + 1} ---")
+
+        response = client.chat.completions.create(
+            model=os.getenv("OPENAI_MODEL", "auto"),
+            messages=messages,
+            stream=True
+        )
+
+        respuesta_completa = ""
+        for chunk in response:
+            if chunk.choices and chunk.choices[0].delta.content:
+                contenido = chunk.choices[0].delta.content
+                respuesta_completa += contenido
+                print(contenido, end="")
+        print()
+
+        messages.append({"role": "assistant", "content": respuesta_completa})
+
+        # Simular observación y decisión
+        if "documentación" in respuesta_completa.lower():
+            resultado_tool = buscar_documentacion(objetivo)
+            print(f"\n[Herramienta] {resultado_tool}")
+            messages.append({"role": "user", "content": resultado_tool})
+        else:
+            print("\n[Agente] Objetivo cumplido.")
+            break
+
+    return respuesta_completa
+
+agente_harness("Buscar información sobre cómo configurar Spring AI con FreeLLMAPI")
+```
+
+#### Resultado esperado
+El script debe imprimir:
+1. El bucle del agente iterando: planificar, actuar, observar
+2. La respuesta streaming con validación segura en cada iteración
+3. La ejecución de la herramienta simulada de búsqueda de documentación
+4. Mensaje de "Objetivo cumplido" cuando el agente termina
+
+### Paso 3: Java + Spring AI — servicio y controlador REST
+Incluir el código completo con su declaración package com.example.harness; tanto para HarnessAgentService.java (con @Tool(description = "...") y .stream().content()) como para HarnessAgentController.java (GET endpoints).
+
+```java
+package com.example.harness;
+
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.stereotype.Service;
+
+import java.util.Objects;
+
+@Service
+public class HarnessAgentService {
+
+    private final ChatClient chatClient;
+
+    public HarnessAgentService(ChatClient.Builder chatClientBuilder) {
+        this.chatClient = chatClientBuilder.build();
+    }
+
+    @Tool(description = "Busca documentación técnica sobre un tema dado")
+    public String buscarDocumentacion(String tema) {
+        return "Documentación encontrada para: " + tema + " - Configuración de Spring AI con FreeLLMAPI en http://localhost:31415/v1";
+    }
+
+    public String ejecutarAgente(String objetivo) {
+        return chatClient.prompt()
+            .system("Eres un agente de IA. Sigue el bucle: Planificar → Actuar → Observar. Usa las herramientas disponibles para cumplir el objetivo.")
+            .user(objetivo)
+            .call()
+            .content();
+    }
+
+    public String streamingAgente(String objetivo) {
+        return String.join("", Objects.requireNonNull(
+            chatClient.prompt()
+                .system("Eres un agente de IA. Sigue el bucle: Planificar → Actuar → Observar. Usa las herramientas disponibles para cumplir el objetivo.")
+                .user(objetivo)
+                .stream()
+                .content()
+                .collectList()
+                .block()
+        ));
+    }
+}
+```
+
+```java
+package com.example.harness;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/harness")
+public class HarnessAgentController {
+
+    private final HarnessAgentService service;
+
+    public HarnessAgentController(HarnessAgentService service) {
+        this.service = service;
+    }
+
+    @GetMapping("/agente")
+    public String agente(@RequestParam String objetivo) {
+        return service.ejecutarAgente(objetivo);
+    }
+
+    @GetMapping("/stream")
+    public String stream(@RequestParam String objetivo) {
+        return service.streamingAgente(objetivo);
+    }
+
+    @GetMapping("/documentacion")
+    public String documentacion(@RequestParam String tema) {
+        return service.buscarDocumentacion(tema);
+    }
+}
+```
+
+**Prompt para generar con Luna Code:**
+```
+Genera un servicio Spring AI con ChatClient y @Tool para un agente de IA con bucle Planificar-Actuar-Observar, y un controlador REST con tres endpoints:
+1. GET /api/harness/agente - ejecución del agente con objetivo
+2. GET /api/harness/stream - ejecución del agente con streaming .stream().content()
+3. GET /api/harness/documentacion - búsqueda de documentación con @Tool(description = "...")
+Usa el package com.example.harness y prompts consistentes con el ejemplo Python del agente harness.
+```
+
+### Paso 4: Ejecución y pruebas con curl
+Incluir los comandos exactos (cd labs/java-spring-ai && mvn spring-boot:run en una terminal y curl http://localhost:8080/api/harness/... en otra).
+
+```bash
+# Terminal 1: Arrancar el servidor Spring Boot
+cd labs/java-spring-ai && mvn spring-boot:run
+
+# Terminal 2: Probar los endpoints
+curl "http://localhost:8080/api/harness/agente?objetivo=Buscar información sobre cómo configurar Spring AI con FreeLLMAPI"
+curl "http://localhost:8080/api/harness/stream?objetivo=Buscar información sobre cómo configurar Spring AI con FreeLLMAPI"
+curl "http://localhost:8080/api/harness/documentacion?tema=Spring AI ChatClient"
+```
+
+#### Resultado esperado
+- **Terminal 1**: Debe mostrar el arranque de Tomcat en el puerto 8080 con el mensaje "Started HarnessAgentApplication"
+- **Terminal 2**:
+  - `curl /api/harness/agente` debe devolver la respuesta del agente siguiendo el bucle Planificar → Actuar → Observar
+  - `curl /api/harness/stream` debe devolver la respuesta streaming del agente
+  - `curl /api/harness/documentacion` debe devolver la documentación encontrada para el tema
+
+Todos los endpoints deben responder con status 200 OK y el contenido generado por el LLM a través de FreeLLMAPI.
 
 ## Recursos de Apoyo
 - [LangChain - Harness Patterns](https://python.langchain.com/docs/concepts/#chains)

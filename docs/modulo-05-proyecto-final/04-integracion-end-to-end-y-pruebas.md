@@ -415,7 +415,7 @@ Sistema de revisión técnica de Pull Requests con IA.
 
 ### Requisitos Previos
 
-- Java 21+
+- Java 25+
 - Python 3.12+
 - Maven 3.8+
 - FreeLLMAPI corriendo en `http://localhost:31415/v1`

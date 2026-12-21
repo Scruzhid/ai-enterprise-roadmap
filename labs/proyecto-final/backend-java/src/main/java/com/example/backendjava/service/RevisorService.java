@@ -76,7 +76,11 @@ public class RevisorService {
         }
         
         if (response.getMetrics() == null) {
-            response.setMetrics(new RevisionResponse.Metrics(0.0, 0.0, 0));
+            RevisionResponse.Metrics metrics = new RevisionResponse.Metrics();
+            metrics.setComplexity(0.0);
+            metrics.setDuplicacion(0.0);
+            metrics.setLinesOfCode(0);
+            response.setMetrics(metrics);
         }
         
         if (response.getContext() == null) {

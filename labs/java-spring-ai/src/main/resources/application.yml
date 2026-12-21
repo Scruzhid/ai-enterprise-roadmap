@@ -1,8 +1,10 @@
 spring:
+  config:
+    import: optional:file:../../.env[.properties]
   ai:
     openai:
-      base-url: ${OPENAI_BASE_URL:http://localhost:3001/v1}
-      api-key: ${OPENAI_API_KEY:local-key}
+      base-url: ${SPRING_AI_BASE_URL:http://localhost:31415}
+      api-key: ${OPENAI_API_KEY}
       chat:
         options:
           model: ${OPENAI_MODEL:auto}

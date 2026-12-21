@@ -348,8 +348,8 @@ server:
     <description>Backend orquestador del sistema CodeLens AI</description>
 
     <properties>
-        <java.version>21</java.version>
-        <spring-ai.version>1.0.0-M5</spring-ai.version>
+        <java.version>25</java.version>
+        <spring-ai.version>1.1.8</spring-ai.version>
     </properties>
 
     <dependencies>
@@ -362,7 +362,7 @@ server:
         <!-- Spring AI -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-openai-spring-boot-starter</artifactId>
+            <artifactId>spring-ai-starter-model-openai</artifactId>
             <version>${spring-ai.version}</version>
         </dependency>
 

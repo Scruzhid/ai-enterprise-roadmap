@@ -6,7 +6,7 @@
 - **Metodología:** Micro-lecciones prácticas de máximo 30 minutos cada una, totalmente documentadas y ejecutables en local.
 
 ## Stack Técnico Obligatorio
-- **Core Empresarial:** Java 21 + Spring Boot 3.4+ + Spring AI (compatible con endpoint OpenAI local `http://localhost:31415/v1`).
+- **Core Empresarial:** Java 25 + Spring Boot 3.5+ + Spring AI (compatible con endpoint OpenAI local `http://localhost:31415/v1`).
 - **Ecosistema IA / Agentes:** Python 3.12+ + FastAPI + Pydantic + SDK oficial de OpenAI / MCP.
 - **Motor LLM Local:** FreeLLMAPI en `http://localhost:31415/v1` usando el alias de modelo `auto`.
 

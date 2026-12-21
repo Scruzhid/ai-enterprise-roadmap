@@ -1,5 +1,7 @@
 package com.example.backendjava.controller;
 
+import com.example.backendjava.dto.RevisionRequest;
+import com.example.backendjava.dto.RevisionResponse;
 import com.example.backendjava.service.RevisorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

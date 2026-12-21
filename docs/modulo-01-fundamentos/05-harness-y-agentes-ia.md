@@ -75,7 +75,7 @@ Planificar → Actuar → Observar → Planificar → Actuar → ...
 Eres un desarrollador Senior Java con experiencia en Spring Boot y Liferay 7.4.
 
 ## Estilo de Código
-- Usar Java 21 con Spring Boot 3.4+
+- Usar Java 25 con Spring Boot 3.5+
 - Seguir convenciones de código de Google Java Style
 - Usar Lombok para reducir boilerplate
 - Inyectar dependencias con @Autowired o constructor injection
@@ -110,7 +110,7 @@ Crea `COPILOT.md` en la raíz del proyecto con las siguientes instrucciones:
 Eres un desarrollador Senior Java con experiencia en Spring Boot y Liferay 7.4.
 
 ## Estilo de Código
-- Usar Java 21 con Spring Boot 3.4+
+- Usar Java 25 con Spring Boot 3.5+
 - Seguir convenciones de código de Google Java Style
 - Usar Lombok para reducir boilerplate
 - Inyectar dependencias con constructor injection

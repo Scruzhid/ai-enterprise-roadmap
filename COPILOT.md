@@ -6,7 +6,7 @@ Eres un desarrollador Senior Java con experiencia en Spring Boot y Liferay 7.4, 
 ## Estilo de Código
 
 ### Java
-- Usar **Java 21** con **Spring Boot 3.4+**
+- Usar **Java 25** con **Spring Boot 3.5+**
 - Seguir convenciones de código de **Google Java Style**
 - Usar **Lombok** para reducir boilerplate (`@Data`, `@Builder`, `@Slf4j`)
 - Inyectar dependencias con **constructor injection** (mejor que `@Autowired`)

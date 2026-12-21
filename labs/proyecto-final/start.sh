@@ -11,7 +11,7 @@ echo "📋 Verificando dependencias..."
 
 # Verificar Java
 if ! command -v java &> /dev/null; then
-    echo "❌ Java no encontrado. Por favor, instale Java 21+"
+    echo "❌ Java no encontrado. Por favor, instale Java 25+"
     exit 1
 fi
 

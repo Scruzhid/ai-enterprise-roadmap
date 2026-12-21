@@ -2,13 +2,15 @@ server:
   port: 8080
 
 spring:
+  config:
+    import: optional:file:../../.env[.properties]
   application:
     name: backend-java
   
   ai:
     openai:
-      api-key: ${OPENAI_API_KEY:local-key}
-      base-url: ${OPENAI_BASE_URL:http://localhost:3001/v1}
+      api-key: ${OPENAI_API_KEY}
+      base-url: ${SPRING_AI_BASE_URL:http://localhost:31415}
       chat:
         options:
           model: ${OPENAI_MODEL:auto}

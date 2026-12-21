@@ -18,19 +18,3 @@ public class RevisionResponse {
         private int linesOfCode;
     }
 }
-
-@Data
-class Risk {
-    private RiskLevel level;
-    private RiskCategory category;
-    private String description;
-    private String recommendation;
-}
-
-enum RiskLevel {
-    LOW, MEDIUM, HIGH, CRITICAL
-}
-
-enum RiskCategory {
-    SECURITY, PERFORMANCE, MAINTAINABILITY, BEST_PRACTICES, DOCUMENTATION
-}

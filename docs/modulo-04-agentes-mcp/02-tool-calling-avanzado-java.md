@@ -25,12 +25,12 @@ El **Tool Calling** permite que el LLM decida qué herramienta invocar:
 @Component
 public class HerramientaCalculadora {
 
-    @Tool("Suma dos números enteros")
+    @Tool(description = "Suma dos números enteros")
     public int sumar(int a, int b) {
         return a + b;
     }
 
-    @Tool("Resta dos números enteros")
+    @Tool(description = "Resta dos números enteros")
     public int restar(int a, int b) {
         return a - b;
     }
@@ -58,7 +58,7 @@ String respuesta = chatClient.prompt()
 @Component
 public class HerramientaAuditoria {
 
-    @Tool("Analiza un archivo Java y detecta problemas")
+    @Tool(description = "Analiza un archivo Java y detecta problemas")
     public String analizarArchivo(
         @ToolParam(description = "Ruta absoluta del archivo") String ruta,
         @ToolParam(description = "Nivel de severidad mínimo") String nivelMinimo
@@ -122,7 +122,7 @@ public class HerramientaAuditoria {
 @Component
 public class HerramientaBaseDeDatos {
 
-    @Tool("Busca usuarios por email")
+    @Tool(description = "Busca usuarios por email")
     public Usuario buscarUsuarioPorEmail(String email) {
         try {
             Usuario usuario = repositorio.findByEmail(email);
@@ -221,7 +221,7 @@ public class HerramientaSegura {
         permisosUsuario.put("usuario2", List.of("leer_archivos"));
     }
 
-    @Tool("Lee un archivo de texto")
+    @Tool(description = "Lee un archivo de texto")
     public String leerArchivo(
         @ToolParam(description = "Ruta del archivo") String ruta,
         @ToolParam(description = "Usuario que solicita la acción") String usuario
@@ -260,7 +260,7 @@ public class HerramientaSegura {
 @Component
 public class HerramientaSanitizada {
 
-    @Tool("Ejecuta una búsqueda en logs")
+    @Tool(description = "Ejecuta una búsqueda en logs")
     public List<String> buscarEnLogs(
         @ToolParam(description = "Término a buscar") String termino,
         @ToolParam(description = "Directorio de logs") String directorio
@@ -322,7 +322,7 @@ import java.util.stream.Collectors;
 @Component
 public class HerramientaAuditoriaSeguridad {
 
-    @Tool("Analiza un archivo Java para detectar vulnerabilidades de seguridad")
+    @Tool(description = "Analiza un archivo Java para detectar vulnerabilidades de seguridad")
     public String analizarSeguridad(
         @ToolParam(description = "Ruta absoluta del archivo Java") String ruta,
         @ToolParam(description = "Usuario que solicita la auditoría") String usuario

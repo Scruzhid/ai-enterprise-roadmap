@@ -115,10 +115,10 @@ mvn spring-boot:run
 
 ```java
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.model.ChatResponse;
-import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import java.util.Objects;
 
 @Service
 public class BasicRequest {
@@ -138,18 +138,15 @@ public class BasicRequest {
     }
 
     public String streamingRequest() {
-        StringBuilder response = new StringBuilder();
-        ChatResponse streamResponse = chatClient.prompt()
-            .system("Explica conceptos de IA de forma clara.")
-            .user("¿Qué es el fine-tuning?")
-            .stream()
-            .call()
-            .block();
-
-        if (streamResponse != null) {
-            response.append(streamResponse.getResult().getOutput().getContent());
-        }
-        return response.toString();
+        return String.join("", Objects.requireNonNull(
+            chatClient.prompt()
+                .system("Explica conceptos de IA de forma clara.")
+                .user("¿Qué es el fine-tuning?")
+                .stream()
+                .content()
+                .collectList()
+                .block()
+        ));
     }
 }
 ```

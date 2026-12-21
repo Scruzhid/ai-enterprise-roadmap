@@ -12,7 +12,7 @@
 
 ## 🛠️ Stack Técnico Obligatorio
 
-- **Core Empresarial:** Java 21 + Spring Boot 3.4+ + Spring AI (compatible con endpoint OpenAI local `http://localhost:31415/v1`)
+- **Core Empresarial:** Java 25 + Spring Boot 3.5+ + Spring AI (compatible con endpoint OpenAI local `http://localhost:31415/v1`)
 - **Ecosistema IA / Agentes:** Python 3.12+ + FastAPI + Pydantic + SDK oficial de OpenAI / MCP
 - **Motor LLM Local:** FreeLLMAPI en `http://localhost:31415/v1` usando el alias de modelo `auto`
 
@@ -61,7 +61,7 @@
 
 ### Requisitos Previos
 
-1. **Java 21** - JDK 21 o superior
+1. **Java 25** - JDK 25 o superior
 2. **Python 3.12+** - Python 3.12 o superior
 3. **FreeLLMAPI** - Motor LLM local en `http://localhost:31415/v1`
 4. **Maven 3.8+** - Gestor de dependencias para Java

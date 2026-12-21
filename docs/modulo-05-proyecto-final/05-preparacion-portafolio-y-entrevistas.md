@@ -107,8 +107,8 @@ Sistema de revisión técnica de Pull Requests que utiliza LLMs para analizar c�
 ## 🚀 Stack Tecnológico
 
 ### Backend Java
-- **Spring Boot 3.4**: Framework web
-- **Spring AI 1.0.0-M5**: Integración con LLMs
+- **Spring Boot 3.5**: Framework web
+- **Spring AI 1.1.8**: Integración con LLMs
 - **ChatClient**: API fluida para interactuar con LLMs
 - **Structured Outputs**: Validación de respuestas del LLM
 - **OpenFeign**: Comunicación con Python
@@ -129,7 +129,7 @@ Sistema de revisión técnica de Pull Requests que utiliza LLMs para analizar c�
 
 ### Requisitos Previos
 
-- Java 21+
+- Java 25+
 - Python 3.12+
 - Maven 3.8+
 - FreeLLMAPI corriendo en `http://localhost:31415/v1`
@@ -379,8 +379,8 @@ mkdir -p labs/proyecto-final/diagramas
 ## Tecnologías
 
 ### Backend Java
-- Spring Boot 3.4
-- Spring AI 1.0.0-M5
+- Spring Boot 3.5
+- Spring AI 1.1.8
 - ChatClient
 - Structured Outputs
 - OpenFeign
@@ -439,8 +439,8 @@ mkdir -p labs/proyecto-final/capturas
 ## Stack Tecnológico (2 minutos)
 
 ### Backend Java
-- **Spring Boot 3.4**: Framework web para aplicaciones Java
-- **Spring AI 1.0.0-M5**: Integración con LLMs
+- **Spring Boot 3.5**: Framework web para aplicaciones Java
+- **Spring AI 1.1.8**: Integración con LLMs
 - **ChatClient**: API fluida para interactuar con LLMs
 - **Structured Outputs**: Validación de respuestas del LLM
 - **OpenFeign**: Comunicación con Python

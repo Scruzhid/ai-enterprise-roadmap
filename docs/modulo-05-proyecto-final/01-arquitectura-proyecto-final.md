@@ -67,7 +67,7 @@
 **Propósito:** Recibir el PR, coordinar la revisión y generar el reporte final.
 
 **Tecnologías:**
-- Spring Boot 3.4+
+- Spring Boot 3.5+
 - Spring AI (ChatClient)
 - Structured Outputs (para validación de riesgos)
 - OpenFeign (para comunicación con Python)

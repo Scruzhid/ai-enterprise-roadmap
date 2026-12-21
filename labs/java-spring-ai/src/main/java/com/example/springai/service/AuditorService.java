@@ -1,9 +1,9 @@
 package com.example.springai.service;
 
-import org.springframework.ai.annotation.Tool;
-import org.springframework.ai.annotation.ToolParam;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Service;
 
 import java.nio.file.Files;
@@ -133,7 +133,7 @@ public class AuditorService {
      */
     public static class HerramientaLecturaArchivos {
 
-        @Tool("Lee el contenido de un archivo de texto de forma controlada")
+        @Tool(description = "Lee el contenido de un archivo de texto de forma controlada")
         public String leerArchivo(
             @ToolParam(description = "Ruta absoluta del archivo a leer") String ruta
         ) {
@@ -166,7 +166,7 @@ public class AuditorService {
             }
         }
 
-        @Tool("Lista los archivos Java en un directorio")
+        @Tool(description = "Lista los archivos Java en un directorio")
         public String listarArchivosJava(
             @ToolParam(description = "Ruta del directorio") String directorio
         ) {

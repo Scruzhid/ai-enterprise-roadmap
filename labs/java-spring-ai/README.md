@@ -1,11 +1,11 @@
 # Java Spring AI Lab
 
-Laboratorio de Spring Boot 3.4+ con Spring AI integrado a FreeLLMAPI local.
+Laboratorio de Spring Boot 3.5+ con Spring AI integrado a FreeLLMAPI local.
 
 ## Stack
-- **Java 21**
-- **Spring Boot 3.4.1**
-- **Spring AI 1.0.0-M5**
+- **Java 25**
+- **Spring Boot 3.5.16**
+- **Spring AI 1.1.8**
 - **FreeLLMAPI** (`http://localhost:31415/v1`)
 
 ## Configuración

@@ -37,7 +37,7 @@ Este lab combina todo lo aprendido en el Módulo 4:
 <!-- Spring AI -->
 <dependency>
     <groupId>org.springframework.ai</groupId>
-    <artifactId>spring-ai-openai-spring-boot-starter</artifactId>
+    <artifactId>spring-ai-starter-model-openai</artifactId>
 </dependency>
 
 <!-- Lombok -->
@@ -189,7 +189,7 @@ public class ServicioAuditorAgente {
 
         private static final Path DIRECTORIO_BASE = Path.of("/tmp/lab-auditor").toAbsolutePath();
 
-        @Tool("Lee el contenido de un archivo de texto de forma controlada")
+        @Tool(description = "Lee el contenido de un archivo de texto de forma controlada")
         public String leerArchivo(
             @ToolParam(description = "Ruta absoluta del archivo a leer") String ruta
         ) {
@@ -222,7 +222,7 @@ public class ServicioAuditorAgente {
             }
         }
 
-        @Tool("Lista los archivos Java en un directorio")
+        @Tool(description = "Lista los archivos Java en un directorio")
         public String listarArchivosJava(
             @ToolParam(description = "Ruta del directorio") String directorio
         ) {
@@ -331,7 +331,7 @@ def leer_archivo(ruta: str) -> str:
     Lee el contenido de un archivo de forma controlada.
     
     Analogía Java:
-    @Tool("Lee un archivo de texto")
+    @Tool(description = "Lee un archivo de texto")
     public String leerArchivo(String ruta) { ... }
     """
     # Validar ruta (evitar path traversal - analogía: validación de seguridad)
@@ -371,7 +371,7 @@ def listar_archivos_java(directorio: str) -> str:
     Lista todos los archivos Java en un directorio.
     
     Analogía Java:
-    @Tool("Lista archivos Java en un directorio")
+    @Tool(description = "Lista archivos Java en un directorio")
     public List<String> listarArchivosJava(String directorio) { ... }
     """
     ruta_absoluta = Path(directorio).resolve()
@@ -399,7 +399,7 @@ def detectar_vulnerabilidades(contenido: str) -> str:
     Detecta vulnerabilidades de seguridad en código Java.
     
     Analogía Java:
-    @Tool("Detecta vulnerabilidades en código Java")
+    @Tool(description = "Detecta vulnerabilidades en código Java")
     public String detectarVulnerabilidades(String contenido) { ... }
     """
     vulnerabilidades = []
@@ -436,7 +436,7 @@ def detectar_deuda_tecnica(contenido: str) -> str:
     Detecta deuda técnica en código Java.
     
     Analogía Java:
-    @Tool("Detecta deuda técnica en código Java")
+    @Tool(description = "Detecta deuda técnica en código Java")
     public String detectarDeudaTecnica(String contenido) { ... }
     """
     deuda = []
@@ -477,7 +477,7 @@ def generar_informe_markdown(
     Genera un informe estructurado en Markdown.
     
     Analogía Java:
-    @Tool("Genera informe en Markdown")
+    @Tool(description = "Genera informe en Markdown")
     public String generarInformeMarkdown(...) { ... }
     """
     informe = f"""# Informe de Auditoría: {nombre_archivo}

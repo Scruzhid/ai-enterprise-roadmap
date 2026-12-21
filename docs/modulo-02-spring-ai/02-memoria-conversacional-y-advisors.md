@@ -81,10 +81,10 @@ public class ChatMemoryService {
 
         // Agregar respuesta del asistente
         chatMemory.add(sessionId, new AssistantMessage(
-            response.getResult().getOutput().getContent()
+            response.getResult().getOutput().getText()
         ));
 
-        return response.getResult().getOutput().getContent();
+        return response.getResult().getOutput().getText();
     }
 
     // Conversación con múltiples turnos
@@ -98,7 +98,7 @@ public class ChatMemoryService {
             .call()
             .chatResponse();
         chatMemory.add(sessionId, new AssistantMessage(
-            response1.getResult().getOutput().getContent()
+            response1.getResult().getOutput().getText()
         ));
 
         // Segunda pregunta (contexto mantenido)
@@ -109,10 +109,10 @@ public class ChatMemoryService {
             .call()
             .chatResponse();
         chatMemory.add(sessionId, new AssistantMessage(
-            response2.getResult().getOutput().getContent()
+            response2.getResult().getOutput().getText()
         ));
 
-        return response2.getResult().getOutput().getContent();
+        return response2.getResult().getOutput().getText();
     }
 
     // Obtener historial de una sesión
@@ -144,10 +144,10 @@ public class ChatMemoryService {
 
         // Agregar respuesta del asistente
         chatMemory.add(sessionId, new AssistantMessage(
-            response.getResult().getOutput().getContent()
+            response.getResult().getOutput().getText()
         ));
 
-        return response.getResult().getOutput().getContent();
+        return response.getResult().getOutput().getText();
     }
 }
 ```
@@ -191,7 +191,7 @@ public class ChatMemoryController {
         return chatMemoryService.getHistory(sessionId).stream()
             .map(msg -> Map.of(
                 "role", msg.getMessageType().name(),
-                "content", msg.getContent()
+                "content", msg.getText()
             ))
             .toList();
     }

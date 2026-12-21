@@ -193,7 +193,7 @@ def leer_archivo(ruta: str) -> str:
     Lee el contenido de un archivo de texto.
     
     Analogía Java:
-    @Tool("Lee un archivo de texto")
+    @Tool(description = "Lee un archivo de texto")
     public String leerArchivo(String ruta) { ... }
     """
     # Validar ruta (evitar path traversal)
@@ -227,7 +227,7 @@ def listar_archivos(directorio: str) -> str:
     Lista los archivos en un directorio.
     
     Analogía Java:
-    @Tool("Lista archivos en un directorio")
+    @Tool(description = "Lista archivos en un directorio")
     public List<String> listarArchivos(String directorio) { ... }
     """
     ruta_absoluta = Path(directorio).resolve()
@@ -258,7 +258,7 @@ def escribir_archivo(ruta: str, contenido: str) -> str:
     Escribe contenido en un archivo.
     
     Analogía Java:
-    @Tool("Escribe contenido en un archivo")
+    @Tool(description = "Escribe contenido en un archivo")
     public void escribirArchivo(String ruta, String contenido) { ... }
     """
     ruta_absoluta = Path(ruta).resolve()

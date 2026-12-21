@@ -1,4 +1,4 @@
-package com.ai.enterprise;
+package com.example.enterprise;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;

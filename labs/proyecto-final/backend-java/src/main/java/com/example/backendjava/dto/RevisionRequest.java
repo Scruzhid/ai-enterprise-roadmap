@@ -10,9 +10,3 @@ public class RevisionRequest {
     private String branch;
     private List<CodeFile> files;
 }
-
-@Data
-class CodeFile {
-    private String path;
-    private String content;
-}
